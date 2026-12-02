@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos e Ideias</title>
+    <link rel="stylesheet" href="organizador.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+   <header class="hero">
+        <h1>Organizando projetos</h1>
+        <p>Portfólio & Painel de Evolução</p>
+        <button id="organizador" class="btn-voltar" style="margin-top: 15px; cursor: pointer;">
+    📂 Sincronizar Pastas do PC
+</button>
+    </header>
+                <!-- Preenchido via JS -->
+            </div>
+        </section>
+    </main>
+    </header>
+
+    <main class="container">
+       <div class="trophy-panel">
+                <div class="trophy-current">
+                    <span class="trophy-badge" id="trofeuAtual">🥉</span>
+                    <div>
+                        <strong id="nivelAtualTexto">Selecione uma Categoria</strong>
+                        <p id="proximoMarcoTexto">Acompanhe seu progresso por pasta de projetos</p>
+                    </div>
+                </div>
+
+                <div class="table-container mini-table-container">
+                    <table class="progress-table trophy-table">
+                        <thead>
+                            <tr>
+                                <th>Nível por Pasta</th>
+                                <th>Meta de Projetos</th>
+                                <th>Medalha</th>
+                                <th>Troféu</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaTrofeus">
+                            <tr data-meta="4" data-nivel="bronze">
+                                <td>1ª Meta (Bronze)</td>
+                                <td>4 projetos concluídos</td>
+                                <td>🥉 Medalha de Bronze</td>
+                                <td>🏆 Troféu de Bronze</td>
+                                <td class="trophy-status">Bloqueado</td>
+                            </tr>
+                            <tr data-meta="8" data-nivel="prata">
+                                <td>2ª Meta (Prata)</td>
+                                <td>8 projetos concluídos</td>
+                                <td>🥈 Medalha de Prata</td>
+                                <td>🏆 Troféu de Prata</td>
+                                <td class="trophy-status">Bloqueado</td>
+                            </tr>
+                            <tr data-meta="10" data-nivel="ouro">
+                                <td>Meta Final (Ouro)</td>
+                                <td>10 projetos concluídos</td>
+                                <td>🥇 Medalha de Ouro</td>
+                                <td>🏆 Troféu de Ouro</td>
+                                <td class="trophy-status">Bloqueado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        <!-- CATEGORIA: WEB & FRONTEND -->
+        <section class="category-section">
+            <h2 class="category-title">🌐 App & Frontend</h2>
+            <div class="grid">
+                <a href="projetos-website/" class="card"><span class="number">1</span> Projetos Website</a>
+                <a href="pastas-app/" class="card"><span class="number">2</span> Pastas App</a>
+                <a href="amostras/" class="card"><span class="number">3</span> Amostras</a>
+                <a href="imagens/" class="card"><span class="number">4</span> Imagens</a>
+                <a href="videos/" class="card"><span class="number">5</span> Vídeos de Amostras</a>
+                <a href="aplicativos/" class="card"><span class="number">6</span> Aplicativos Prontos</a>
+            </div>
+        </section>
+
+        <!-- CATEGORIA: BACKEND & FULL-STACK -->
+        <section class="category-section">
+            <h2 class="category-title">⚙️ Backend & Full-Stack</h2>
+            <div class="grid">
+                <a href="E-commerce Store/" class="card"><span class="number">7</span> E-commerce Store</a>
+                <a href="Real-time Chat/" class="card"><span class="number">8</span> Real-time Chat</a>
+                <a href="Discord Bot/" class="card"><span class="number">9</span> Discord Bot</a>
+                <a href="Social Media Feed/" class="card"><span class="number">10</span> Social Media Feed</a>
+                <a href="URL Shortener/" class="card"><span class="number">11</span> URL Shortener</a>
+                <a href="Forum/" class="card"><span class="number">12</span> Forum</a>
+            </div>
+        </section>
+
+        <!-- CATEGORIA: MOBILE APPS -->
+        <section class="category-section">
+            <h2 class="category-title">📱 Mobile Apps</h2>
+            <div class="grid">
+                 <a href="Workout Tracker/" class="card"><span class="number">13</span> Workout Tracker</a>
+                <a href="Meditation Timer/" class="card"><span class="number">14</span> Meditation Timer</a>
+                <a href="Expense Manager/" class="card"><span class="number">15</span> Expense Manager</a>
+                <a href="Local Event Finder/" class="card"><span class="number">16</span> Local Event Finder</a>
+                <a href="Note-Taking App/" class="card"><span class="number">17</span> Note-Taking App</a>
+                <a href="Language Learner/" class="card"><span class="number">18</span> Language Learner</a>
+            </div>
+        </section>
+
+        <!-- CATEGORIA: DATA & ML / APIS -->
+        <section class="category-section">
+            <h2 class="category-title">📊 Data & ML / APIs</h2>
+            <div class="grid">
+                 <a href="Movie Recommender/" class="card"><span class="number">19</span> Movie Recommender</a>
+                <a href="Sentiment Analyzer/" class="card"><span class="number">20</span> Sentiment Analyzer</a>
+                <a href="ML Image Classifier/" class="card"><span class="number">21</span> ML Image Classifier</a>
+                <a href="Data Visualization Tool/" class="card"><span class="number">22</span> Data Visualization Tool</a>
+                <a href="Web Scraper/" class="card"><span class="number">23</span> Web Scraper</a>
+                <a href="Stock Price Tracker/" class="card"><span class="number">24</span> Stock Price Tracker</a>
+            </div>
+        </section>
+
+        <!-- CATEGORIA: TOOLS & MISC -->
+        <section class="category-section">
+            <h2 class="category-title">🛠️ Tools & Misc</h2>
+            <div class="grid">
+                      <a href="Browser Extension/" class="card"><span class="number">25</span> Browser Extension</a>
+                <a href="CLI Tool/" class="card"><span class="number">26</span> CLI Tool</a>
+                <a href="Jogos 2D/" class="card"><span class="number">27</span> Jogos 2D e 3D </a>
+                <a href="Blockchain Ledger/" class="card"><span class="number">28</span> Blockchain Ledger</a>
+                <a href="Unit Converter/" class="card"><span class="number">29</span> Unit Converter</a>
+                <a href="Augmented Reality App/" class="card"><span class="number">30</span> Augmented Reality App</a>
+            </div>
+        </section>
+
+        <!-- PAINEL DE EVOLUÇÃO -->
+        <section class="category-section">
+            <h2 class="category-title">📈 Evolução dos Projetos</h2>
+
+            <!-- Cards de Resumo -->
+            <div class="evolution-cards">
+                <div class="evolution-card">
+                    <h3 id="totalProjetos">30</h3>
+                    <p>Total de Projetos</p>
+                </div>
+                <div class="evolution-card">
+                    <h3 id="emAndamento">0</h3>
+                    <p>Em Andamento</p>
+                </div>
+                <div class="evolution-card">
+                    <h3 id="concluidos">0</h3>
+                    <p>Concluídos</p>
+                </div>
+            </div>
+
+            <!-- Tabela -->
+            <div class="table-container">
+                <table class="progress-table">
+                    <thead>
+                        <tr>
+                            <th>Projeto</th>
+                            <th>Categoria</th>
+                            <th>Status</th>
+                            <th>Progresso</th>
+                            <th>Atualizar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaProjetos">
+                        <!-- Preenchido via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Inspirado no guia de portfólio de programação • Criado com HTML5 & CSS3</p>
+    </footer>
+
+    <script src="dados-pastas.js"></script>
+    <script src="organizador.js"></script>
+</body>
+</html>
