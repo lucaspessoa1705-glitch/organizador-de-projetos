@@ -1,0 +1,68 @@
+import os
+import json
+import time
+
+# Mapeamento do ID do projeto para o caminho da pasta
+PASTAS = {
+    "1": "projetos-website",
+    "2": "pastas-app",
+    "3": "amostras",
+    "4": "imagens",
+    "5": "videos",
+    "6": "aplicativos",
+    "7": "E-commerce Store",
+    "8": "Real-time Chat",
+    "9": "Discord Bot",
+    "10": "Social Media Feed",
+    "11": "URL Shortener",
+    "12": "Forum",
+    "13": "Workout Tracker",
+    "14": "Meditation Timer",
+    "15": "Expense Manager",
+    "16": "Local Event Finder",
+    "17": "Note-Taking App",
+    "18": "Language Learner",
+    "19": "Movie Recommender",
+    "20": "Sentiment Analyzer",
+    "21": "ML Image Classifier",
+    "22": "Data Visualization Tool",
+    "23": "Web Scraper",
+    "24": "Stock Price Tracker",
+    "25": "Browser Extension",
+    "26": "CLI Tool",
+    "27": "Jogos 2D",
+    "28": "Blockchain Ledger",
+    "29": "Unit Converter",
+    "30": "Augmented Reality App"
+}
+
+META_POR_PASTA = 10  # 10 arquivos = 100% (cada arquivo vale 10%)
+
+def escanear():
+    resultado = {}
+    for proj_id, pasta in PASTAS.items():
+        if os.path.exists(pasta) and os.path.isdir(pasta):
+            # Ignora arquivos ocultos (como .gitkeep ou .DS_Store)
+            arquivos = [
+                f for f in os.listdir(pasta)
+                if not f.startswith('.') and os.path.isfile(os.path.join(pasta, f))
+            ]
+            qtd = len(arquivos)
+        else:
+            qtd = 0
+
+        progresso = min(100, int((qtd / META_POR_PASTA) * 100))
+        resultado[proj_id] = {
+            "arquivos": qtd,
+            "progresso": progresso
+        }
+
+    # Salva como variável global JS para funcionar até abrindo o HTML direto
+    with open("dados-pastas.js", "w", encoding="utf-8") as f:
+        f.write(f"window.DADOS_PASTAS = {json.dumps(resultado, indent=2)};\n")
+
+if __name__ == "__main__":
+    print("Monitorando pastas... Pressione Ctrl+C para parar.")
+    while True:
+        escanear()
+        time.sleep(2)  # Atualiza a cada 2 segundos
