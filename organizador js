@@ -1,0 +1,194 @@
+const STORAGE_KEY = "organizador_projetos_v1";
+
+function obterProjetosDoDom() {
+    const itens = [];
+    const secoes = document.querySelectorAll("main > section.category-section");
+
+    secoes.forEach((secao) => {
+        const tituloEl = secao.querySelector(".category-title");
+        const cards = secao.querySelectorAll(".grid .card");
+        if (!tituloEl || cards.length === 0) return;
+
+        const categoria = tituloEl.textContent.trim();
+
+        cards.forEach((card, idx) => {
+            const numeroEl = card.querySelector(".number");
+            const id = numeroEl ? numeroEl.textContent.trim() : String(idx + 1);
+            const nome = card.textContent.replace(id, "").trim();
+
+            itens.push({
+                id,
+                nome,
+                categoria,
+                arquivos: 0,
+                progresso: 0
+            });
+        });
+    });
+
+    return itens;
+}
+
+function carregarEstado() {
+    const base = obterProjetosDoDom();
+    const dadosPastas = window.DADOS_PASTAS || {};
+    let salvo = [];
+
+    try {
+        salvo = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+        salvo = [];
+    }
+
+    return base.map((item) => {
+        const infoPasta = dadosPastas[item.id];
+        const matchSalvo = salvo.find((d) => d.id === item.id);
+
+        // Prioriza a contagem real da pasta se o arquivo dados-pastas.js existir
+        if (infoPasta) {
+            return {
+                ...item,
+                arquivos: infoPasta.arquivos,
+                progresso: infoPasta.progresso
+            };
+        }
+
+        const progressoManual = matchSalvo ? Number(matchSalvo.progresso) : 0;
+        return {
+            ...item,
+            arquivos: 0,
+            progresso: Number.isFinite(progressoManual) ? progressoManual : 0
+        };
+    });
+}
+
+function salvarEstado(projetos) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projetos));
+}
+
+function obterStatusInfo(progresso) {
+    if (progresso >= 100) return { texto: "Concluído", classe: "concluido" };
+    if (progresso > 0) return { texto: "Em andamento", classe: "andamento" };
+    return { texto: "Não iniciado", classe: "nao-iniciado" };
+}
+
+function atualizarEstatisticas(projetos) {
+    const total = projetos.length;
+    const emAndamento = projetos.filter((p) => p.progresso > 0 && p.progresso < 100).length;
+    const concluidos = projetos.filter((p) => p.progresso >= 100).length;
+    const soma = projetos.reduce((acc, p) => acc + (Number(p.progresso) || 0), 0);
+    const mediaGeral = total > 0 ? Math.round(soma / total) : 0;
+
+    document.getElementById("totalProjetos").textContent = total;
+    document.getElementById("emAndamento").textContent = emAndamento;
+    document.getElementById("concluidos").textContent = concluidos;
+
+    return { total, concluidos, mediaGeral };
+}
+
+function atualizarTrofeus(total, concluidos, mediaGeral) {
+    const linhasTrofeu = document.querySelectorAll("#tabelaTrofeus tr");
+
+    linhasTrofeu.forEach((linha) => {
+        const metaConcluidos = Number(linha.dataset.meta);
+        const nivel = linha.dataset.nivel;
+        const celulaStatus = linha.querySelector(".trophy-status");
+
+        let desbloqueado = false;
+        if (nivel === "bronze") {
+            desbloqueado = concluidos >= 4 || mediaGeral >= 15;
+        } else if (nivel === "prata") {
+            desbloqueado = concluidos >= metaConcluidos || mediaGeral >= 50;
+        } else if (nivel === "ouro") {
+            desbloqueado = concluidos >= metaConcluidos || mediaGeral >= 100;
+        }
+
+        linha.classList.toggle("unlocked", desbloqueado);
+        linha.classList.toggle("final-trophy", desbloqueado && nivel === "ouro");
+
+        if (celulaStatus) {
+            if (!desbloqueado) {
+                celulaStatus.textContent = "Bloqueado";
+            } else if (nivel === "bronze") {
+                celulaStatus.textContent = "Medalha e Troféu de Bronze Conquistados!";
+            } else if (nivel === "prata") {
+                celulaStatus.textContent = "Medalha e Troféu de Prata Conquistados!";
+            } else if (nivel === "ouro") {
+                celulaStatus.textContent = "Medalha e Troféu de Ouro Conquistados!";
+            }
+        }
+    });
+
+    const badgeEl = document.getElementById("trofeuAtual");
+    const nivelTextoEl = document.getElementById("nivelAtualTexto");
+    const proximoTextoEl = document.getElementById("proximoMarcoTexto");
+
+    if (concluidos >= 10 || mediaGeral >= 100) {
+        badgeEl.textContent = "🥇";
+        nivelTextoEl.textContent = "Última Evolução: Medalha e Troféu de Ouro";
+        proximoTextoEl.textContent = `${concluidos} pastas atingiram 100% (Média geral: ${mediaGeral}%).`;
+    } else if (concluidos >= 8 || mediaGeral >= 50) {
+        badgeEl.textContent = "🥈";
+        nivelTextoEl.textContent = "2ª Evolução: Medalha e Troféu de Prata";
+        proximoTextoEl.textContent = `${concluidos} pastas concluídas. Complete 10 pastas para o Ouro!`;
+    } else if (concluidos >= 4 || mediaGeral >= 15) {
+        badgeEl.textContent = "🥉";
+        nivelTextoEl.textContent = "1ª Evolução: Medalha e Troféu de Bronze";
+        proximoTextoEl.textContent = `${concluidos} pastas concluídas. Complete 8 pastas para a Prata!`;
+    } else {
+        badgeEl.textContent = "🥉";
+        nivelTextoEl.textContent = "Nível Atual: Nenhuma Conquista Ainda";
+        proximoTextoEl.textContent = "Adicione arquivos nas pastas (10 arquivos = 100%) para evoluir.";
+    }
+}
+
+function renderizarTabela(projetos) {
+    const tbody = document.getElementById("tabelaProjetos");
+    if (!tbody) return;
+
+    tbody.innerHTML = "";
+
+    projetos.forEach((projeto) => {
+        const status = obterStatusInfo(projeto.progresso);
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td><strong>#${projeto.id}</strong> ${projeto.nome} <small style="color:#94a3b8;">(${projeto.arquivos}/10 arq.)</small></td>
+            <td>${projeto.categoria}</td>
+            <td><span class="status ${status.classe}">${status.texto}</span></td>
+            <td>
+                <progress class="progress-bar" max="100" value="${projeto.progresso}"></progress>
+                <span class="progress-value">${projeto.progresso}%</span>
+            </td>
+            <td>
+                <select class="atualizar-progresso" aria-label="Atualizar progresso de ${projeto.nome}">
+                    <option value="${projeto.progresso}" selected>${projeto.progresso}% (Auto)</option>
+                    <option value="0">0%</option>
+                    <option value="25">25%</option>
+                    <option value="50">50%</option>
+                    <option value="75">75%</option>
+                    <option value="100">100%</option>
+                </select>
+            </td>
+        `;
+
+        const select = tr.querySelector("select");
+        select.addEventListener("change", (e) => {
+            projeto.progresso = Number(e.target.value);
+            salvarEstado(projetos);
+            renderizarTabela(projetos);
+            const stats = atualizarEstatisticas(projetos);
+            atualizarTrofeus(stats.total, stats.concluidos, stats.mediaGeral);
+        });
+
+        tbody.appendChild(tr);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const projetos = carregarEstado();
+    salvarEstado(projetos);
+    renderizarTabela(projetos);
+    const stats = atualizarEstatisticas(projetos);
+    atualizarTrofeus(stats.total, stats.concluidos, stats.mediaGeral);
+});
